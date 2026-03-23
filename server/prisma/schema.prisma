@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String
+  role      String   @default("REQUESTER") // REQUESTER, HELPER, ADMIN
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  helperProfile    HelperProfile?
+  serviceRequests  ServiceRequest[] @relation("RequesterRequests")
+  acceptedJobs     ServiceRequest[] @relation("HelperJobs")
+  targetedRequests ServiceRequest[] @relation("TargetedHelpers")
+  messages         Message[]
+}
+
+model HelperProfile {
+  id                 Int      @id @default(autoincrement())
+  userId             Int      @unique
+  user               User     @relation(fields: [userId], references: [id])
+  skills             String
+  experienceDetails  String?
+  documentIdUrl      String?
+  documentSelfieUrl  String?
+  certificateUrl     String?
+  verificationStatus String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  faceMatchScore     Float?
+  ocrNameMatch       String?  // NAME_VERIFIED, NAME_MISMATCH, NO_ID_UPLOADED
+  ocrExtractedText   String?  // first 200 chars of extracted text
+  isAvailable        Boolean  @default(false)
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model ServiceRequest {
+  id          Int      @id @default(autoincrement())
+  requesterId Int
+  requester   User     @relation("RequesterRequests", fields: [requesterId], references: [id])
+
+  title       String
+  description String
+  category    String              // electrical, plumbing, it, repair, gardening, cooking, transport, tutoring
+  urgency     String   @default("normal")  // urgent, normal, flexible
+  status      String   @default("OPEN")    // OPEN, MATCHED, IN_PROGRESS, COMPLETED, CANCELLED
+  location    String?
+
+  helperId    Int?                // assigned helper (null until accepted)
+  helper      User?    @relation("HelperJobs",     fields: [helperId],    references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  messages         Message[]
+  targetedHelpers  User[]    @relation("TargetedHelpers")
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  requestId Int
+  request   ServiceRequest @relation(fields: [requestId], references: [id])
+  senderId  Int
+  sender    User     @relation(fields: [senderId], references: [id])
+  text      String
+  createdAt DateTime @default(now())
+}

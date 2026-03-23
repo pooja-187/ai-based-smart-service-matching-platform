@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL DESIGN TOKENS — Greenie Light Theme
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* Brand — deep forest green */
+  --primary: #1e5c45;
+  --primary-light: #2a7a5e;
+  --primary-hover: #174d3a;
+  --primary-soft: rgba(30, 92, 69, 0.08);
+  --primary-soft2: rgba(30, 92, 69, 0.14);
+  --accent: #2d8f6f;
+
+  /* Backgrounds */
+  --bg-base: #ffffff;
+  --bg-light: #f4f7f5;
+  --bg-muted: #edf2ee;
+  --bg-card: #ffffff;
+  --surface: #f8faf9;
+
+  /* Borders */
+  --border: #dce8e1;
+  --border-strong: #bdd0c6;
+
+  /* Text */
+  --text-dark: #111c17;
+  --text-body: #2d3d36;
+  --text-muted: #6b8278;
+  --text-faint: #9dbdaf;
+
+  /* Status */
+  --success: #1e7c4c;
+  --success-soft: rgba(30, 124, 76, 0.1);
+  --warning: #c27c0e;
+  --warning-soft: rgba(194, 124, 14, 0.1);
+  --error: #c0392b;
+  --error-soft: rgba(192, 57, 43, 0.08);
+
+  /* Radius & Shadows */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-xs: 0 1px 3px rgba(30, 92, 69, 0.08);
+  --shadow-sm: 0 2px 8px rgba(30, 92, 69, 0.1);
+  --shadow: 0 6px 24px rgba(30, 92, 69, 0.12);
+  --shadow-lg: 0 16px 48px rgba(30, 92, 69, 0.15);
+  --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════ RESET ═══ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL UTILITY COMPONENTS
+   ═══════════════════════════════════════════════════════ */
+
+/* Primary Button */
+.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.primary-btn:hover {
+  background: var(--primary-light);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.primary-btn:disabled {
+  background: #c5d5cf;
+  color: #8aaa9e;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Secondary Button */
+.secondary-btn {
+  background: var(--bg-base);
+  color: var(--text-body);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.secondary-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Spinner */
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-icon {
+  animation: spin 1.2s linear infinite;
+}
+
+/* Utility */
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.success-text {
+  color: var(--success);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}

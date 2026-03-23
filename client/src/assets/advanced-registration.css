@@ -1,0 +1,264 @@
+/* ═══════════════════════════════════════════════════════
+   ADVANCED REGISTRATION — Greenie Light Theme
+   ═══════════════════════════════════════════════════════ */
+
+.advanced-registration-wrapper {
+    width: 100%;
+    animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Progress Steps ─────────────────── */
+.registration-progress {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 1.5rem;
+}
+
+.step {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: var(--transition);
+}
+
+.step.active {
+    background: var(--primary-soft2);
+    border-color: rgba(30, 92, 69, 0.3);
+    color: var(--primary);
+}
+
+.step-line {
+    height: 2px;
+    background: var(--border);
+}
+
+/* ── Card ───────────────────────────── */
+.registration-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-xs);
+}
+
+/* ── Step Content ───────────────────── */
+.step-content {
+    animation: fadeUp 0.3s ease;
+}
+
+.step-header {
+    margin-bottom: 1.5rem;
+}
+
+.step-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+}
+
+.step-header p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* ── Form Groups ────────────────────── */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.input-field {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg-light);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-field::placeholder {
+    color: var(--text-faint);
+}
+
+.input-field:focus {
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(30, 92, 69, 0.1);
+}
+
+.input-field.textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ── Upload Boxes ───────────────────── */
+.upload-box {
+    position: relative;
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    background: var(--bg-light);
+}
+
+.upload-box:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.upload-box.lg {
+    padding: 2rem 1.5rem;
+}
+
+.upload-box span {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* ── Image Preview ──────────────────── */
+.image-preview {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.image-preview img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.text-btn {
+    background: var(--error-soft);
+    color: var(--error);
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+    margin: 8px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.text-btn:hover {
+    background: rgba(192, 57, 43, 0.15);
+}
+
+/* ── Verification Grid ──────────────── */
+.verification-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .verification-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.verification-column h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+}
+
+.sub-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+/* ── Loading State ──────────────────── */
+.verification-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    gap: 1rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.verification-loading h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.verification-loading p {
+    font-size: 0.875rem;
+}
+
+/* ── Step Actions ───────────────────── */
+.step-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+}
+
+/* File name */
+.file-name {
+    font-size: 0.78rem;
+    margin-top: 4px;
+}

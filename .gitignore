@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables (keep secrets out of Git!)
+.env
+**/.env
+.env.local
+.env.production
+
+# Build output
+dist/
+build/
+**/dist/
+**/build/
+
+# Prisma generated
+server/prisma/migrations/.secret
+server/generated/
+
+# Uploaded files
+server/public/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Vite cache
+.vite/
+**/.vite/
